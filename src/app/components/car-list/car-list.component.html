@@ -1,0 +1,56 @@
+<div class="container">
+  <div class="header">
+    <h2>Car Management System</h2>
+    <button (click)="logout()" class="logout-btn">Logout</button>
+  </div>
+  
+  <button *ngIf="isAdmin" (click)="showAddForm = !showAddForm" class="add-btn">
+    Add New Car
+  </button>
+
+  <div *ngIf="showAddForm && isAdmin" class="add-form">
+    <h3>Add New Car</h3>
+    <form (ngSubmit)="add()">
+      <input [(ngModel)]="newCar.make" name="make" placeholder="Make" required>
+      <input [(ngModel)]="newCar.model" name="model" placeholder="Model" required>
+      <input [(ngModel)]="newCar.year" name="year" placeholder="Year" required>
+      <button type="submit">Add Car</button>
+      <button type="button" (click)="showAddForm = false">Cancel</button>
+    </form>
+  </div>
+
+  <div *ngIf="showEditForm && isAdmin" class="edit-form">
+    <h3>Edit Car</h3>
+    <form (ngSubmit)="updateCar()">
+      <input [(ngModel)]="editCar.make" name="editMake" placeholder="Make" required>
+      <input [(ngModel)]="editCar.model" name="editModel" placeholder="Model" required>
+      <input [(ngModel)]="editCar.year" name="editYear" placeholder="Year" required>
+      <button type="submit">Update Car</button>
+      <button type="button" (click)="showEditForm = false">Cancel</button>
+    </form>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Make</th>
+        <th>Model</th>
+        <th>Year</th>
+        <th *ngIf="isAdmin">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let car of cars">
+        <td>{{car.carId}}</td>
+        <td>{{car.make}}</td>
+        <td>{{car.model}}</td>
+        <td>{{car.year}}</td>
+        <td *ngIf="isAdmin">
+          <button (click)="startEdit(car)" class="edit-btn">Edit</button>
+          <button (click)="deleteCar(car.carId)" class="delete-btn">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
